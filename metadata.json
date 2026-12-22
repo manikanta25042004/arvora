@@ -1,0 +1,6 @@
+{
+  "name": "ARVORA",
+  "description": "For minds yet to awaken. Youth development and opportunity discovery platform for exploring interests, structured learning paths, mentorship, and opportunities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

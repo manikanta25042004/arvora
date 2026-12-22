@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  /* Cream — 30% */
+  --color-cream: #FAF6EC;
+  --color-cream-soft: #F1EBD9;
+  --color-cream-border: #E0D6BF;
+
+  /* Violet — 30% */
+  --color-violet-brand: #3B2366;
+  --color-violet-deep: #29164B;
+  --color-violet-tint: #EDE7F8;
+  --color-charcoal: #261E38;
+  --color-muted: #5E5570;
+
+  /* Blue — 20% */
+  --color-blue-brand: #2563B8;
+  --color-blue-deep: #1E4680;
+  --color-blue-tint: #E8F0FC;
+
+  /* Green — 20% */
+  --color-green-brand: #1A6B4D;
+  --color-green-mint: #6CE09C;
+  --color-green-tint: #E6F5EC;
+
+  --font-display: "Plus Jakarta Sans", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-telugu: "Noto Sans Telugu", "Manrope", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #FAF6EC;
+    color: #261E38;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FAF6EC;
+    color: #261E38;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #2563B8;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-telugu {
+  font-family: var(--font-telugu);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-ease {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}

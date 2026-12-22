@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "Profile": {
+      "title": "Profile",
+      "description": "Private student profile record tied to Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "ageRange": { "type": "string", "enum": ["13-15", "16-18", "19-22", "23+", "prefer-not-to-say"] },
+        "educationLevel": { "type": "string", "enum": ["middle-school", "high-school", "undergraduate", "graduate", "self-learner", "educator"] },
+        "location": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "interests": { "type": "array", "description": "Selected category slugs, max 14." },
+        "role": { "type": "string", "enum": ["student"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fullName", "email", "ageRange", "educationLevel", "interests", "role", "createdAt", "updatedAt"]
+    },
+    "DiscoveryResponse": {
+      "title": "DiscoveryResponse",
+      "description": "Transparent rule-based interest discovery answers and recommended categories.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activities": { "type": "array", "description": "Selected activity choices, max 10." },
+        "subjects": { "type": "array", "description": "Selected subject choices, max 10." },
+        "workStyle": { "type": "string", "enum": ["creating", "building", "researching", "performing", "solving"] },
+        "desiredSkills": { "type": "array", "description": "Selected skill choices, max 10." },
+        "workEnvironment": { "type": "string", "enum": ["studio", "lab", "outdoors", "software", "community"] },
+        "recommendedCategories": { "type": "array", "description": "Suggested category slugs, max 6." },
+        "recommendedPaths": { "type": "array", "description": "Suggested learning path slugs, max 6." },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "activities", "subjects", "workStyle", "desiredSkills", "workEnvironment", "recommendedCategories", "recommendedPaths", "completedAt", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Student enrollment and lesson completion progress for a learning path.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pathId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pathTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "completedLessonIds": { "type": "array", "description": "Completed lesson identifiers, max 100." },
+        "progressPercent": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "pathId", "pathTitle", "completedLessonIds", "progressPercent", "createdAt", "updatedAt"]
+    },
+    "SavedResource": {
+      "title": "SavedResource",
+      "description": "Bookmarked learning resource saved by a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "resourceKey": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "categorySlug": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "url": { "type": "string", "maxLength": 300 },
+        "resourceType": { "type": "string", "enum": ["Guide", "Course", "Video", "Tool", "Article", "Path"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "resourceKey", "title", "categorySlug", "url", "resourceType", "createdAt"]
+    },
+    "SavedOpportunity": {
+      "title": "SavedOpportunity",
+      "description": "Opportunity bookmarked by a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "opportunityId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "type": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "opportunityId", "title", "type", "createdAt"]
+    },
+    "Mentor": {
+      "title": "Mentor",
+      "description": "Public mentor listing and application without exposing private contact details.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "roleTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "expertise": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "categories": { "type": "array", "description": "Category slugs, max 5." },
+        "experience": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "guidanceAreas": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "availability": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "displayName", "roleTitle", "expertise", "categories", "experience", "guidanceAreas", "availability", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "MentorshipRequest": {
+      "title": "MentorshipRequest",
+      "description": "Private mentorship request linking a student and an approved mentor.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mentorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mentorOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mentorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "topic": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "mentorId", "mentorOwnerId", "mentorName", "topic", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Opportunity": {
+      "title": "Opportunity",
+      "description": "Verified or clearly labeled demonstration opportunity listing.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "type": { "type": "string", "enum": ["Scholarship", "Internship", "Course", "Hackathon", "Workshop", "Competition", "Mentorship", "Event"] },
+        "categorySlug": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "eligibility": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "provider": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "applicationLink": { "type": "string", "maxLength": 300 },
+        "deadline": { "type": "string", "maxLength": 60 },
+        "verificationStatus": { "type": "string", "enum": ["Verified", "Demonstration Placeholder", "Pending Review"] },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "type", "categorySlug", "eligibility", "provider", "applicationLink", "deadline", "verificationStatus", "published", "createdAt", "updatedAt"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Community event or workshop managed by administrators.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "dateLabel": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "format": { "type": "string", "enum": ["Online", "In Person", "Hybrid"] },
+        "categorySlug": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "isDemo": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "dateLabel", "format", "categorySlug", "isDemo", "published", "createdAt", "updatedAt"]
+    },
+    "PlatformSetting": {
+      "title": "PlatformSetting",
+      "description": "Admin-editable homepage settings and impact placeholders.",
+      "type": "object",
+      "properties": {
+        "heroHeadline": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "heroSubtext": { "type": "string", "minLength": 10, "maxLength": 320 },
+        "impactStudentsLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "impactMentorsLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "impactPathsLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "impactOpportunitiesLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "impactDisclaimer": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["heroHeadline", "heroSubtext", "impactStudentsLabel", "impactMentorsLabel", "impactPathsLabel", "impactOpportunitiesLabel", "impactDisclaimer", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Contact inquiry readable only by administrators.",
+      "type": "object",
+      "properties": {
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "senderEmail": { "type": "string", "format": "email", "maxLength": 180 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderName", "senderEmail", "subject", "message", "ownerId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": { "schema": "Profile", "description": "Trusted admin UID registry." },
+    "/profiles/{userId}": { "schema": { "$ref": "#/entities/Profile" }, "description": "Student profile records." },
+    "/discoveryResponses/{userId}": { "schema": { "$ref": "#/entities/DiscoveryResponse" }, "description": "Student interest discovery responses." },
+    "/enrollments/{enrollmentId}": { "schema": { "$ref": "#/entities/Enrollment" }, "description": "Student learning path enrollments and progress." },
+    "/savedResources/{resourceId}": { "schema": { "$ref": "#/entities/SavedResource" }, "description": "Student bookmarked resources." },
+    "/savedOpportunities/{saveId}": { "schema": { "$ref": "#/entities/SavedOpportunity" }, "description": "Student bookmarked opportunities." },
+    "/mentors/{mentorId}": { "schema": { "$ref": "#/entities/Mentor" }, "description": "Mentor applications and public approved profiles." },
+    "/mentorshipRequests/{requestId}": { "schema": { "$ref": "#/entities/MentorshipRequest" }, "description": "Mentorship requests between students and mentors." },
+    "/opportunities/{opportunityId}": { "schema": { "$ref": "#/entities/Opportunity" }, "description": "Opportunities directory." },
+    "/events/{eventId}": { "schema": { "$ref": "#/entities/Event" }, "description": "Community events." },
+    "/platformSettings/{settingId}": { "schema": { "$ref": "#/entities/PlatformSetting" }, "description": "Admin-editable homepage and impact placeholders." },
+    "/contactMessages/{messageId}": { "schema": { "$ref": "#/entities/ContactMessage" }, "description": "Submitted contact inquiries visible only to admins." }
+  }
+}
